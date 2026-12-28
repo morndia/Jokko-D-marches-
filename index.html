@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jokko Démarches</title>
+<meta name="description" content="Jokko Démarches : accompagnement dans vos démarches.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="#accueil"><span class="brand-mark">JD</span><span><strong>JOKKO DÉMARCHES</strong><small>VOS DÉMARCHES ACCOMPAGNÉES</small></span></a>
+  <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <nav class="nav-links"><a href="#accueil">Accueil</a><a href="#services">Nos offres</a><a href="#paiement">Paiement</a><a class="nav-cta" href="#demande">Faire une demande</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="accueil"><div class="container hero-content">
+  <p class="eyebrow">JOKKO DÉMARCHES</p>
+  <h1>Vos démarches, <em>plus simplement</em></h1>
+  <p class="hero-lead">Expliquez-nous votre besoin : nous vous indiquons les étapes et les documents à préparer.</p>
+  <div class="hero-actions"><a class="btn btn-gold" href="#demande">FAIRE UNE DEMANDE</a><a class="btn btn-outline" href="#services">VOIR NOS OFFRES</a></div>
+</div></section>
+
+<section class="section" id="services"><div class="container">
+  <div class="section-heading"><p class="eyebrow dark">NOS OFFRES</p><h2>Choisissez votre accompagnement</h2><p>Offres et tarifs à compléter.</p></div>
+  <div class="offer-grid">
+    <article class="offer-card"><h3>Offre 1</h3><p class="offer-desc">Description à compléter.</p><p class="price">Prix à compléter</p><ul><li>Prestation à compléter</li></ul><a class="btn btn-dark" href="#demande">CHOISIR</a></article>
+    <article class="offer-card featured"><h3>Offre 2</h3><p class="offer-desc">Description à compléter.</p><p class="price">Prix à compléter</p><ul><li>Prestation à compléter</li></ul><a class="btn btn-gold" href="#demande">CHOISIR</a></article>
+    <article class="offer-card"><h3>Offre 3</h3><p class="offer-desc">Description à compléter.</p><p class="price">Prix à compléter</p><ul><li>Prestation à compléter</li></ul><a class="btn btn-dark" href="#demande">CHOISIR</a></article>
+  </div>
+</div></section>
+
+<section class="section section-soft" id="paiement"><div class="container payment-grid">
+  <div><p class="eyebrow dark">PAIEMENT</p><h2>Comment régler</h2></div>
+  <div class="payment-list"><article><span class="payment-icon">01</span><div><h3>Moyens de paiement</h3><p>À compléter.</p></div></article>
+  <article><span class="payment-icon">02</span><div><h3>Conditions</h3><p>À compléter (acompte, délais, remboursement).</p></div></article></div>
+</div></section>
+
+<section class="section" id="demande"><div class="container request-grid">
+  <div class="request-intro"><p class="eyebrow dark">VOTRE DEMANDE</p><h2>Parlez-nous de votre besoin</h2><p>Remplissez le formulaire, puis envoyez le message par WhatsApp ou par e-mail.</p></div>
+  <form class="request-form" id="form">
+    <div class="form-row"><label for="nom">NOM COMPLET</label><input id="nom" required></div>
+    <div class="form-row"><label for="tel">TÉLÉPHONE</label><input id="tel" type="tel" required></div>
+    <div class="form-row"><label for="besoin">VOTRE BESOIN</label><textarea id="besoin" rows="5" required></textarea></div>
+    <button class="btn btn-dark full-btn" type="submit">ENVOYER PAR WHATSAPP</button>
+    <div class="alt-actions"><button class="btn btn-gold" type="button" id="mail">PAR E-MAIL</button><button class="btn btn-gold" type="button" id="copy">COPIER</button></div>
+    <p id="status" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer class="footer"><div class="container">
+  <p>Jokko Démarches · Contact à compléter</p>
+  <p><a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
+</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
