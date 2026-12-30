@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teranga Admin — Sénégal &amp; Diaspora</title>
+  <style>
+    :root {
+      --primary: #0f3d3e;
+      --primary-dark: #092728;
+      --accent: #d4a373;
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    header { background: var(--primary); color: #fff; padding: 1rem 5%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; position: sticky; top: 0; z-index: 100; }
+    .logo { font-weight: 700; font-size: 1.2rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; }
+    nav a { color: #f3f4f6; text-decoration: none; font-size: 0.95rem; }
+    nav a:hover { color: var(--accent); }
+    .btn { display: inline-block; padding: 0.65rem 1.2rem; border-radius: 6px; text-decoration: none; font-weight: 600; cursor: pointer; border: none; font-size: 0.95rem; }
+    .btn-accent { background: var(--accent); color: #111827; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { border: 1px solid #fff; color: #fff; background: transparent; }
+    .hero { background: linear-gradient(135deg, var(--primary) 0%, #165456 100%); color: #fff; padding: 4rem 5%; text-align: center; }
+    .hero h1 { font-size: 2.1rem; max-width: 800px; margin: 0.8rem auto; }
+    .hero p { max-width: 720px; margin: 0 auto 1.5rem; color: #e5e7eb; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 1.5rem; }
+    .badge { background: rgba(255,255,255,0.12); padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 0.85rem; }
+    section { padding: 3.5rem 5%; max-width: 1120px; margin: auto; }
+    h2 { font-size: 1.7rem; color: var(--primary); margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); margin-bottom: 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { color: var(--primary); margin-bottom: 0.5rem; }
+    .price { font-size: 1.3rem; font-weight: 700; color: var(--primary-dark); margin: 0.7rem 0 0.2rem; }
+    .price-eur { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+    ul { padding-left: 1.2rem; margin-bottom: 1.2rem; }
+    li { margin-bottom: 0.35rem; font-size: 0.95rem; }
+    .note { font-size: 0.85rem; color: var(--muted); margin-top: 1rem; }
+    form { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.8rem; display: grid; gap: 1rem; }
+    label { font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.65rem; border: 1px solid #d1d5db; border-radius: 6px; font-family: inherit; font-size: 0.95rem; }
+    .preview-box { background: #f3f4f6; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; white-space: pre-wrap; font-size: 0.9rem; margin-top: 0.5rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.5rem; }
+    footer { background: var(--primary-dark); color: #e5e7eb; padding: 2.5rem 5%; font-size: 0.9rem; margin-top: 2rem; }
+    .footer-grid { max-width: 1120px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    dialog { max-width: 680px; width: 92%; margin: auto; border: none; border-radius: 10px; padding: 1.8rem; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+    dialog::backdrop { background: rgba(0,0,0,0.55); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Teranga Admin</div>
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#offres">Offres</a>
+      <a href="#paiements">Paiements</a>
+      <a href="#formulaire">Formulaire</a>
+      <a href="#confidentialite">Confidentialité</a>
+      <a href="#formulaire" class="btn btn-accent">Réserver un diagnostic</a>
+    </nav>
+  </header>
+
+  <section id="accueil" class="hero" style="max-width:none;">
+    <p>Teranga Admin · 100 % à distance · Option terrain Dakar &amp; Guédiawaye</p>
+    <h1>Vos démarches administratives au Sénégal, simplifiées à distance</h1>
+    <p>Un service structuré, transparent et pédagogique fondé par Mor Ndiaye (Maître en droit public), dédié à la diaspora sénégalaise, aux nouveaux arrivants, aux associations et GIE.</p>
+    <div style="display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap;">
+      <a href="#offres" class="btn btn-accent">Découvrir nos offres</a>
+      <a href="https://wa.me/221762478287?text=Bonjour%20Teranga%20Admin%2C%20je%20souhaite%20des%20informations%20sur%20vos%20offres." class="btn btn-outline" target="_blank" rel="noopener">Contacter sur WhatsApp</a>
+    </div>
+    <div class="badges">
+      <span class="badge">Maître en droit public</span>
+      <span class="badge">FR / Wolof — Échanges fluides</span>
+      <span class="badge">Loi 2008-12 — Confidentialité CDP</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pourquoi Teranga Admin ?</h2>
+    <p class="subtitle">Rigueur administrative &amp; transparence</p>
+    <ul>
+      <li>Check-lists précises avant tout déplacement ou mandat à un proche.</li>
+      <li>Maîtrise des circuits locaux : état civil, collectivités, pièces et courriers non contentieux.</li>
+      <li>Suppression sous 30 jours des copies de pièces après clôture du dossier.</li>
+      <li>Décharge de périmètre claire : hors représentation en justice et hors actes officiels.</li>
+    </ul>
+  </section>
+
+  <section id="offres">
+    <h2>Nos Prestations</h2>
+    <p class="subtitle">Offres 100 % à distance — cliquez sur une offre pour la pré-sélectionner dans le formulaire.</p>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>Diagnostic Express « Zéro Aller-Retour »</h3>
+          <p>Consultation de cadrage (30–45 min) pour clarifier la démarche, les pièces requises et l'ordre exact des étapes.</p>
+          <div class="price">10 000 – 20 000 FCFA</div>
+          <div class="price-eur">15 – 30 €* · Paiement 100 % avant séance</div>
+          <ul>
+            <li>Visio ou appel téléphonique (30 à 45 min)</li>
+            <li>Check-list personnalisée des pièces à réunir</li>
+            <li>Cartographie des guichets &amp; points de vigilance</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" onclick="selectOffer('Diagnostic Express (10 000 – 20 000 FCFA / 15–30 €)')">Choisir le Diagnostic Express</button>
+      </div>
+
+      <div class="card" style="border:2px solid var(--accent);">
+        <div>
+          <h3>Pack Diaspora &amp; Démarches</h3>
+          <p>Cadrage complet, rédaction de courriers non contentieux et suivi hebdomadaire pour la diaspora et les expatriés.</p>
+          <div class="price">35 000 – 85 000 FCFA</div>
+          <div class="price-eur">55 – 130 €* · 50 % acompte, 50 % solde</div>
+          <ul>
+            <li>Cadrage complet &amp; check-list documentaire</li>
+            <li>Rédaction de courriers &amp; notes explicatives</li>
+            <li>Compte rendu hebdomadaire &amp; orientation habilitée</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" onclick="selectOffer('Pack Diaspora & Démarches (35 000 – 85 000 FCFA / 55–130 €)')">Choisir le Pack Diaspora</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Pack Installation, Foncier &amp; Associations</h3>
+          <p>Pré-vérification documentaire, lecture des circuits locaux et trames de dossiers pour nouveaux arrivants, GIE et associations.</p>
+          <div class="price">60 000 – 150 000 FCFA</div>
+          <div class="price-eur">Sur devis · 50 % acompte, 50 % solde</div>
+          <ul>
+            <li>Audit de cohérence documentaire (pré-vérification)</li>
+            <li>Trames de dossiers &amp; courriers types</li>
+            <li>Feuille de route pour vous ou votre représentant</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" onclick="selectOffer('Pack Installation, Foncier & Associations (60 000 – 150 000 FCFA)')">Demander un devis</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <h3>Option Terrain (Dakar &amp; Guédiawaye uniquement)</h3>
+      <p>Intervention physique ponctuelle (dépôt ou retrait simple) en supplément d'un forfait à distance, hors frais officiels (timbres, taxes, légalisations).</p>
+      <div class="price">+ 10 000 – 25 000 FCFA</div>
+      <div class="price-eur">Forfait déplacement / présence · Reçu remis en cas d'espèces</div>
+    </div>
+    <p class="note">* Équivalents indicatifs sur la base du taux fixe 1 € = 655,957 FCFA (frais éventuels de transfert international à la charge du client).</p>
+  </section>
+
+  <section id="paiements">
+    <h2>Modes de paiement</h2>
+    <p class="subtitle">Solutions adaptées aux clients résidant au Sénégal et à la diaspora internationale.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Sénégal (Mobile Money)</h3>
+        <p>Paiement mobile instantané via <strong>Wave</strong> et <strong>Orange Money</strong> sur le numéro officiel de Teranga Admin (+221 76 247 82 87).</p>
+      </div>
+      <div class="card">
+        <h3>Diaspora (Transferts)</h3>
+        <p><strong>Sendwave</strong>, <strong>TapTap Send</strong> et <strong>Western Union</strong> selon la formule choisie.</p>
+      </div>
+      <div class="card">
+        <h3>Terrain (Dakar &amp; Guédiawaye)</h3>
+        <p><strong>Espèces</strong> uniquement lors d’une intervention physique prévue, avec <strong>reçu remis</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="formulaire">
+    <h2>Parlez-nous de votre démarche</h2>
+    <p class="subtitle">Choisissez votre offre et votre mode de paiement : le message se génère en direct pour WhatsApp ou e-mail.</p>
+    <form id="contactForm" onsubmit="return false;">
+      <div>
+        <label for="nom">Nom &amp; Prénom</label>
+        <input type="text" id="nom" placeholder="Ex. Mamadou Diop" oninput="updatePreview()">
+      </div>
+      <div>
+        <label for="pays">Pays / Ville de résidence</label>
+        <input type="text" id="pays" placeholder="Ex. Paris, France" oninput="updatePreview()">
+      </div>
+      <div>
+        <label for="offre">Offre souhaitée</label>
+        <select id="offre" onchange="updatePreview()">
+          <option value="Diagnostic Express (10 000 – 20 000 FCFA / 15–30 €)">Diagnostic Express (10 000 – 20 000 FCFA / 15–30 €)</option>
+          <option value="Pack Diaspora & Démarches (35 000 – 85 000 FCFA / 55–130 €)">Pack Diaspora &amp; Démarches (35 000 – 85 000 FCFA / 55–130 €)</option>
+          <option value="Pack Installation, Foncier & Associations (60 000 – 150 000 FCFA)">Pack Installation, Foncier &amp; Associations (60 000 – 150 000 FCFA)</option>
+        </select>
+      </div>
+      <div>
+        <label for="paiement">Mode de paiement préféré</label>
+        <select id="paiement" onchange="updatePreview()">
+          <option value="Wave (Sénégal)">Wave (Sénégal)</option>
+          <option value="Orange Money (Sénégal)">Orange Money (Sénégal)</option>
+          <option value="Sendwave (Diaspora)">Sendwave (Diaspora)</option>
+          <option value="TapTap Send (Diaspora)">TapTap Send (Diaspora)</option>
+          <option value="Western Union (Diaspora)">Western Union (Diaspora)</option>
+          <option value="Espèces (terrain avec reçu)">Espèces (terrain avec reçu)</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:flex; align-items:center; gap:0.5rem; font-weight:400;">
+          <input type="checkbox" id="terrain" style="width:auto;" onchange="updatePreview()">
+          Ajouter l'Option Terrain (Dakar &amp; Guédiawaye) : + 10 000 – 25 000 FCFA (hors frais tiers).
+        </label>
+      </div>
+      <div>
+        <label for="details">Décrivez brièvement votre démarche</label>
+        <textarea id="details" rows="4" placeholder="Ex. Demande d'extrait d'état civil, vérification de dossier foncier..." oninput="updatePreview()"></textarea>
+      </div>
+
+      <div>
+        <strong>Aperçu du message</strong>
+        <div id="preview" class="preview-box"></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" onclick="sendWhatsApp()">Envoyer sur WhatsApp</button>
+        <button type="button" class="btn btn-accent" onclick="sendEmail()">Envoyer par e-mail</button>
+        <button type="button" class="btn" style="border:1px solid #d1d5db; background:#fff;" onclick="copyMessage()">Copier</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="confidentialite">
+    <h2>Protection des données</h2>
+    <p>Conforme à la <strong>Loi n° 2008-12 du 25 janvier 2008</strong> relative à la protection des données à caractère personnel au Sénégal (CDP). Les copies de pièces justificatives sont supprimées sous <strong>30 jours</strong> après clôture du dossier, sauf accord écrit contraire.</p>
+    <p style="margin-top:0.8rem;">
+      <button type="button" class="btn btn-primary" onclick="document.getElementById('privacyModal').showModal()">Lire la politique complète</button>
+    </p>
+  </section>
+
+  <dialog id="privacyModal">
+    <div class="modal-header">
+      <h3 style="color:var(--primary);">Politique de confidentialité — Teranga Admin</h3>
+      <button type="button" class="btn" style="border:1px solid #d1d5db; background:#fff;" onclick="document.getElementById('privacyModal').close()">Fermer</button>
+    </div>
+    <p><strong>Responsable du traitement :</strong> Teranga Admin, représenté par Mor Ndiaye (Maître en droit public), Golf Sud, Guédiawaye, Dakar, Sénégal — ndiayemore99@gmail.com · +221 76 247 82 87.</p>
+    <p style="margin-top:0.7rem;"><strong>Cadre légal :</strong> Traitement fondé sur le consentement et l'exécution de la prestation, conformément à la Loi n° 2008-12 du 25 janvier 2008 relative à la protection des données à caractère personnel au Sénégal.</p>
+    <p style="margin-top:0.7rem;"><strong>Conservation &amp; suppression :</strong> Données de contact archivées au maximum 12 mois. Les copies de pièces justificatives sont supprimées sous 30 jours après clôture du dossier, sauf accord écrit contraire.</p>
+    <p style="margin-top:0.7rem;"><strong>Non-partage &amp; périmètre :</strong> Aucune vente ni cession à des tiers. Partage avec des professionnels habilités uniquement avec accord préalable. Hors représentation en justice et hors délivrance d'actes officiels.</p>
+    <p style="margin-top:0.7rem;"><strong>Vos droits :</strong> Accès, rectification, mise à jour et suppression via ndiayemore99@gmail.com, ainsi que droit de réclamation auprès de la Commission de Protection des Données Personnelles (CDP) du Sénégal.</p>
+  </dialog>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <strong>Teranga Admin</strong>
+        <p style="margin-top:0.4rem;">Fondé par Mor Ndiaye, Maître en droit public.<br>Golf Sud, Guédiawaye, Dakar, Sénégal.</p>
+      </div>
+      <div>
+        <strong>Navigation</strong>
+        <ul style="list-style:none; padding:0; margin-top:0.4rem;">
+          <li><a href="#offres">Offres</a></li>
+          <li><a href="#paiements">Modes de paiement</a></li>
+          <li><a href="#formulaire">Formulaire</a></li>
+          <li><a href="#confidentialite">Politique de confidentialité</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <p style="margin-top:0.4rem;">+221 76 247 82 87<br><a href="mailto:ndiayemore99@gmail.com">ndiayemore99@gmail.com</a></p>
+      </div>
+    </div>
+    <p style="max-width:1120px; margin:1.5rem auto 0; border-top:1px solid rgba(255,255,255,0.15); padding-top:1rem; font-size:0.82rem; color:#d1d5db;">
+      <strong>Décharge de périmètre :</strong> Teranga Admin exerce exclusivement une mission d'information, de structuration administrative et d'orientation. Aucune représentation en justice, aucun acte notarié et aucune délivrance d'actes officiels.<br>
+      © Teranga Admin — Tous droits réservés.
+    </p>
+  </footer>
+
+  <script>
+    function buildMessage() {
+      const nom = document.getElementById('nom').value.trim() || '[Votre nom]';
+      const pays = document.getElementById('pays').value.trim() || '[Pays / Ville]';
+      const offre = document.getElementById('offre').value;
+      const paiement = document.getElementById('paiement').value;
+      const terrain = document.getElementById('terrain').checked ? 'Oui (+10 000 – 25 000 FCFA, hors frais tiers)' : 'Non';
+      const details = document.getElementById('details').value.trim() || '[Décrivez votre démarche]';
+      return `Bonjour Teranga Admin,
+
+Nom : ${nom}
+Résidence : ${pays}
+Offre souhaitée : ${offre}
+Option Terrain : ${terrain}
+Mode de paiement préféré : ${paiement}
+
+Démarche : ${details}`;
+    }
+
+    function updatePreview() {
+      document.getElementById('preview').textContent = buildMessage();
+    }
+
+    function selectOffer(offerName) {
+      const select = document.getElementById('offre');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === offerName) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      updatePreview();
+      document.getElementById('formulaire').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendWhatsApp() {
+      const msg = encodeURIComponent(buildMessage());
+      window.open('https://wa.me/221762478287?text=' + msg, '_blank');
+    }
+
+    function sendEmail() {
+      const subject = encodeURIComponent('Demande Teranga Admin — ' + document.getElementById('offre').value);
+      const body = encodeURIComponent(buildMessage());
+      window.location.href = `mailto:ndiayemore99@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function copyMessage() {
+      navigator.clipboard.writeText(buildMessage()).then(() => alert('Message copié !'));
+    }
+
+    updatePreview();
+  </script>
+</body>
+</html>
