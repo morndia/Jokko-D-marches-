@@ -1,34 +1,74 @@
-// À COMPLÉTER
-const WHATSAPP = ""; // ex. "221XXXXXXXXX" (sans + ni espaces)
-const EMAIL = "";    // votre adresse e-mail
+const WHATSAPP_NUMBER = "221762478287";
+const EMAIL_ADDRESS = "jokkodemarches@gmail.com";
 
 const toggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav-links");
+const form = document.getElementById("request-form");
+const status = document.getElementById("form-status");
+
 toggle.addEventListener("click", () => {
-  toggle.setAttribute("aria-expanded", nav.classList.toggle("open"));
-});
-nav.addEventListener("click", () => {
-  nav.classList.remove("open");
-  toggle.setAttribute("aria-expanded", "false");
+  const open = nav.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
 });
 
-const form = document.getElementById("form");
-const status = document.getElementById("status");
-const message = () =>
-  `Bonjour Jokko Démarches,\nNom : ${form.nom.value}\nTéléphone : ${form.tel.value}\nBesoin : ${form.besoin.value}`;
+nav.addEventListener("click", (event) => {
+  if (event.target.matches("a")) {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+  }
+});
 
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (!WHATSAPP) { status.textContent = "Numéro WhatsApp pas encore configuré."; return; }
-  location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}`;
+document.querySelectorAll(".choose-offer").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.getElementById("offre").value = button.dataset.offer;
+    document.getElementById("demande").scrollIntoView({ behavior: "smooth" });
+  });
 });
-document.getElementById("mail").addEventListener("click", () => {
-  if (!form.reportValidity()) return;
-  if (!EMAIL) { status.textContent = "Adresse e-mail pas encore configurée."; return; }
-  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Demande")}&body=${encodeURIComponent(message())}`;
+
+function messageText() {
+  if (!form.reportValidity()) return null;
+
+  const prices = { Essentielle: "3 000", Standard: "7 500", Premium: "15 000" };
+  const offer = form.offre.value;
+
+  if (!prices[offer]) return null;
+
+  return [
+    "Bonjour Jokko Démarches,",
+    `Nom : ${form.nom.value.trim()}`,
+    `Téléphone : ${form.tel.value.trim()}`,
+    `Offre : ${offer} (${prices[offer]} FCFA)`,
+    `Besoin : ${form.besoin.value.trim()}`,
+    "Merci de confirmer les modalités avant paiement."
+  ].join("\n");
+}
+
+form.addEventListener("submit", (event) => {
+
+  event.preventDefault();
+  const message = messageText();
+  if (!message) return;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  status.textContent = "Message préparé dans WhatsApp.";
 });
-document.getElementById("copy").addEventListener("click", async () => {
-  if (!form.reportValidity()) return;
-  try { await navigator.clipboard.writeText(message()); status.textContent = "Message copié."; }
-  catch { status.textContent = "La copie a échoué."; }
+
+document.getElementById("mail-button").addEventListener("click", () => {
+  const message = messageText();
+  if (!message) return;
+  window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent("Demande Jokko Démarches")}&body=${encodeURIComponent(message)}`;
 });
+
+document.getElementById("copy-button").addEventListener("click", async () => {
+  const message = messageText();
+  if (!message) return;
+
+  try {
+    await navigator.clipboard.writeText(message);
+    status.textContent = "Message copié.";
+  } catch {
+    status.textContent = "La copie automatique n'est pas disponible dans ce navigateur.";
+  }
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();

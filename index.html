@@ -1,69 +1,204 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jokko Démarches</title>
-<meta name="description" content="Jokko Démarches : accompagnement dans vos démarches.">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="logo-symbole.svg" type="image/svg+xml">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jokko Démarches | Accompagnement administratif au Sénégal</title>
+  <meta name="description" content="Jokko Démarches accompagne vos démarches administratives au Sénégal : orientation, préparation de dossier et suivi personnalisé.">
+  <meta name="theme-color" content="#123f50">
+  <link rel="icon" href="logo-symbole.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header"><div class="container nav-wrap">
-  <a class="brand" href="#accueil"><img src="logo-symbole.svg" alt="" width="44" height="44"><span><strong>JOKKO DÉMARCHES</strong><small>VOS DÉMARCHES ACCOMPAGNÉES</small></span></a>
-  <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
-  <nav class="nav-links"><a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#services">Nos offres</a><a href="#paiement">Paiement</a><a class="nav-cta" href="#demande">Faire une demande</a></nav>
-</div></header>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
+        <img src="logo-symbole.svg" alt="" width="44" height="44">
+        <span><strong>JOKKO DÉMARCHES</strong><small>VOS DÉMARCHES ACCOMPAGNÉES</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="main-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="main-nav" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#offres">Nos offres</a>
+        <a href="#paiement">Paiement</a>
+        <a class="nav-cta" href="#demande">Faire une demande</a>
+      </nav>
+    </div>
+  </header>
 
-<main>
-<section class="hero" id="accueil"><div class="container hero-content">
-  <p class="eyebrow">JOKKO DÉMARCHES</p>
-  <h1>Vos démarches, <em>plus simplement</em></h1>
-  <p class="hero-lead">Expliquez-nous votre besoin : nous vous indiquons les étapes et les documents à préparer.</p>
-  <div class="hero-actions"><a class="btn btn-gold" href="#demande">FAIRE UNE DEMANDE</a><a class="btn btn-outline" href="#services">VOIR NOS OFFRES</a></div>
-</div></section>
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-content">
+        <p class="eyebrow">JOKKO DÉMARCHES</p>
+        <h1>Vos démarches,<br><em>plus simplement</em></h1>
+        <p class="hero-lead">Accompagnement administratif à distance au Sénégal et pour la diaspora. Des explications claires et des tarifs annoncés à l'avance.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#demande">FAIRE UNE DEMANDE</a>
+          <a class="btn btn-outline" href="#offres">VOIR NOS OFFRES</a>
+        </div>
+      </div>
+    </section>
 
-<section class="section" id="apropos"><div class="container intro-grid">
-  <div><p class="eyebrow dark">À PROPOS</p><h2>Qui sommes-nous ?</h2></div>
-  <div class="intro-copy">
-    <p>« Jokko » évoque en wolof le lien et l'échange. Jokko Démarches vous accompagne dans vos démarches : nous écoutons votre besoin, nous vous expliquons les étapes et nous vous aidons à préparer votre dossier.</p>
-    <p>Notre approche : des explications simples, des tarifs annoncés à l'avance et un suivi de votre demande. Les décisions et les délais des administrations ne dépendent pas de nous.</p>
-  </div>
-</div></section>
+    <section class="section" id="apropos">
+      <div class="container intro-grid">
+        <div>
+          <p class="eyebrow dark">À PROPOS</p>
+          <h2>Qui sommes-nous&nbsp;?</h2>
+        </div>
+        <div class="intro-copy">
+          <p>Jokko Démarches est une initiative portée par <strong>Mor NIAYE</strong>, titulaire d'un Master 2 en droit public, spécialisé en administration publique et en droit des collectivités territoriales.</p>
+          <p>Nous aidons à identifier les étapes, préparer les pièces utiles et mieux comprendre les procédures liées à l'état civil, aux documents d'identité, aux démarches foncières et à la création d'activité.</p>
+          <p class="disclaimer">Jokko Démarches est un service privé d'information. Il ne représente aucune administration, ne délivre pas de documents officiels et ne garantit ni les décisions ni les délais administratifs.</p>
+        </div>
+      </div>
+    </section>
 
-<section class="section section-soft" id="services"><div class="container">
-  <div class="section-heading"><p class="eyebrow dark">NOS OFFRES</p><h2>Choisissez votre accompagnement</h2><p>Offres et tarifs à compléter.</p></div>
-  <div class="offer-grid">
-    <article class="offer-card"><h3>Offre 1</h3><p class="offer-desc">Description à compléter.</p><p class="price">Prix à compléter</p><ul><li>Prestation à compléter</li></ul><a class="btn btn-dark" href="#demande">CHOISIR</a></article>
-    <article class="offer-card featured"><h3>Offre 2</h3><p class="offer-desc">Description à compléter.</p><p class="price">Prix à compléter</p><ul><li>Prestation à compléter</li></ul><a class="btn btn-gold" href="#demande">CHOISIR</a></article>
-    <article class="offer-card"><h3>Offre 3</h3><p class="offer-desc">Description à compléter.</p><p class="price">Prix à compléter</p><ul><li>Prestation à compléter</li></ul><a class="btn btn-dark" href="#demande">CHOISIR</a></article>
-  </div>
-</div></section>
+    <section class="section section-soft" id="offres">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow dark">NOS OFFRES</p>
+          <h2>Choisissez votre accompagnement</h2>
+          <p>Le périmètre exact est confirmé avant toute prestation ou paiement.</p>
+        </div>
+        <div class="offer-grid">
+          <article class="offer-card">
+            <p class="offer-index">01</p>
+            <h3>Essentielle</h3>
+            <p class="offer-desc">Pour comprendre rapidement une démarche et préparer vos prochaines étapes.</p>
+            <p class="price">3 000 <small>FCFA</small></p>
+            <ul>
+              <li>Écoute et orientation</li>
+              <li>Conseils personnalisés</li>
+              <li>Liste des documents utiles</li>
+            </ul>
+            <button class="btn btn-dark choose-offer" type="button" data-offer="Essentielle">CHOISIR CETTE OFFRE</button>
+          </article>
+          <article class="offer-card featured">
+            <p class="offer-index">02 <span>POPULAIRE</span></p>
+            <h3>Standard</h3>
+            <p class="offer-desc">Pour être accompagné dans la constitution et la vérification de votre dossier.</p>
+            <p class="price">7 500 <small>FCFA</small></p>
+            <ul>
+              <li>Tout l'accompagnement Essentiel</li>
+              <li>Aide à la préparation du dossier</li>
+              <li>Vérification des pièces présentes</li>
+            </ul>
+            <button class="btn btn-gold choose-offer" type="button" data-offer="Standard">CHOISIR CETTE OFFRE</button>
+          </article>
+          <article class="offer-card">
+            <p class="offer-index">03</p>
+            <h3>Premium</h3>
+            <p class="offer-desc">Pour un accompagnement personnalisé et un suivi de la prestation convenue.</p>
+            <p class="price">15 000 <small>FCFA</small></p>
+            <ul>
+              <li>Tout l'accompagnement Standard</li>
+              <li>Accompagnement personnalisé</li>
+              <li>Suivi de la prestation convenue</li>
+            </ul>
+            <button class="btn btn-dark choose-offer" type="button" data-offer="Premium">CHOISIR CETTE OFFRE</button>
+          </article>
+        </div>
+        <p class="small-note">Les frais administratifs officiels et les frais de tiers ne sont pas inclus.</p>
+      </div>
+    </section>
 
-<section class="section" id="paiement"><div class="container payment-grid">
-  <div><p class="eyebrow dark">PAIEMENT</p><h2>Comment régler</h2></div>
-  <div class="payment-list"><article><span class="payment-icon">01</span><div><h3>Moyens de paiement</h3><p>À compléter.</p></div></article>
-  <article><span class="payment-icon">02</span><div><h3>Conditions</h3><p>À compléter (acompte, délais, remboursement).</p></div></article></div>
-</div></section>
+    <section class="section" id="paiement">
+      <div class="container payment-grid">
+        <div>
+          <p class="eyebrow dark">PAIEMENT</p>
+          <h2>Comment régler</h2>
+        </div>
+        <div class="payment-list">
+          <article>
+            <span class="payment-icon">01</span>
+            <div><h3>Wave personnel</h3><a href="tel:+221762478287">+221 76 247 82 87</a></div>
+          </article>
+          <article>
+            <span class="payment-icon">02</span>
+            <div><h3>Orange Money</h3><a href="tel:+221762478287">+221 76 247 82 87</a></div>
+          </article>
+          <article>
+            <span class="payment-icon">03</span>
+            <div><h3>Conditions</h3><p>Acompte de 50 % à la commande, puis solde de 50 % avant la fin de la prestation convenue.</p></div>
+          </article>
+        </div>
+      </div>
+      <div class="container payment-alert">
+        Vérifiez toujours le bénéficiaire dans votre application. Ne communiquez jamais votre code PIN ni votre code OTP.
+      </div>
+    </section>
 
-<section class="section" id="demande"><div class="container request-grid">
-  <div class="request-intro"><p class="eyebrow dark">VOTRE DEMANDE</p><h2>Parlez-nous de votre besoin</h2><p>Remplissez le formulaire, puis envoyez le message par WhatsApp ou par e-mail.</p></div>
-  <form class="request-form" id="form">
-    <div class="form-row"><label for="nom">NOM COMPLET</label><input id="nom" required></div>
-    <div class="form-row"><label for="tel">TÉLÉPHONE</label><input id="tel" type="tel" required></div>
-    <div class="form-row"><label for="besoin">VOTRE BESOIN</label><textarea id="besoin" rows="5" required></textarea></div>
-    <button class="btn btn-dark full-btn" type="submit">ENVOYER PAR WHATSAPP</button>
-    <div class="alt-actions"><button class="btn btn-gold" type="button" id="mail">PAR E-MAIL</button><button class="btn btn-gold" type="button" id="copy">COPIER</button></div>
-    <p id="status" role="status"></p>
-  </form>
-</div></section>
-</main>
+    <section class="section section-soft" id="demande">
+      <div class="container request-grid">
+        <div class="request-intro">
+          <p class="eyebrow dark">VOTRE DEMANDE</p>
+          <h2>Parlez-nous de votre besoin</h2>
+          <p>Complétez le formulaire pour préparer votre message. Vous choisirez ensuite de l'envoyer par WhatsApp ou par e-mail.</p>
+          <div class="contact-card">
+            <strong>CONTACT DIRECT</strong>
+            <a href="https://wa.me/221762478287" target="_blank" rel="noopener">+221 76 247 82 87</a>
+            <a href="mailto:jokkodemarches@gmail.com">jokkodemarches@gmail.com</a>
+          </div>
+        </div>
+        <form class="request-form" id="request-form">
+          <div class="form-row">
+            <label for="nom">NOM COMPLET *</label>
+            <input id="nom" name="nom" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="form-row">
+            <label for="tel">TÉLÉPHONE *</label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" maxlength="30" required>
+          </div>
+          <div class="form-row">
+            <label for="offre">OFFRE SOUHAITÉE *</label>
+            <select id="offre" name="offre" required>
+              <option value="">Choisir une offre</option>
+              <option value="Essentielle">Essentielle - 3 000 FCFA</option>
+              <option value="Standard">Standard - 7 500 FCFA</option>
+              <option value="Premium">Premium - 15 000 FCFA</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="besoin">VOTRE BESOIN *</label>
+            <textarea id="besoin" name="besoin" rows="5" maxlength="2000" required></textarea>
+          </div>
+          <button class="btn btn-dark full-btn" type="submit">ENVOYER PAR WHATSAPP</button>
+          <div class="alt-actions">
+            <button class="btn btn-gold" type="button" id="mail-button">PAR E-MAIL</button>
+            <button class="btn btn-gold" type="button" id="copy-button">COPIER</button>
+          </div>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
 
-<footer class="footer"><div class="container">
-  <p>Jokko Démarches · Contact à compléter</p>
-  <p><a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
-</div></footer>
-<script src="script.js"></script>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>JOKKO DÉMARCHES</strong>
+        <p>Accompagnement administratif à distance au Sénégal et pour la diaspora.</p>
+      </div>
+      <div>
+        <h3>CONTACT</h3>
+        <a href="tel:+221762478287">+221 76 247 82 87</a>
+        <a href="mailto:jokkodemarches@gmail.com">jokkodemarches@gmail.com</a>
+      </div>
+      <div>
+        <h3>INFORMATIONS</h3>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="#paiement">Conditions de paiement</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>Golf Sud, Guédiawaye, Dakar, Sénégal</p>
+      <p>© <span id="year"></span> Jokko Démarches</p>
+    </div>
+  </footer>
+  <a class="floating-whatsapp" href="https://wa.me/221762478287?text=Bonjour%20Jokko%20D%C3%A9marches" target="_blank" rel="noopener" aria-label="Contacter Jokko Démarches sur WhatsApp">WA</a>
+  <script src="script.js"></script>
 </body>
 </html>
